@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tile Tide — a word-chain game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <h1>Tile Tide</h1>
+        <p class="tagline">Every word you play hands its last letter to the next word.</p>
+      </div>
+      <div class="goal-chip" aria-label="Goal">
+        <span>Goal</span>
+        <strong>260 pts in 10 words</strong>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="board-card">
+        <div class="board-head">
+          <div>
+            <h2>Letter board</h2>
+            <p>Click neighbouring tiles, or just type a word.</p>
+          </div>
+          <div class="chain-chip" aria-live="polite">
+            <span>Next word starts with</span>
+            <strong id="chain-letter">ANY</strong>
+          </div>
+        </div>
+
+        <div id="board" class="board" role="grid" aria-label="Letter board"></div>
+
+        <div class="word-bar">
+          <div>
+            <span class="word-label">Your word</span>
+            <strong id="current-word" class="current-word">—</strong>
+          </div>
+          <p id="message" class="message" aria-live="polite">Find a word of 3+ letters to begin.</p>
+        </div>
+
+        <div class="controls">
+          <button id="submit-button" type="button">Play word</button>
+          <button id="clear-button" type="button">Clear</button>
+          <button id="hint-button" type="button">Hint −15</button>
+          <button id="shuffle-button" type="button">Shuffle (2)</button>
+          <button id="new-game-button" type="button">New game</button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="panel how-to">
+          <h2>How to play</h2>
+          <ol>
+            <li>Build a word from touching tiles. Diagonals count.</li>
+            <li>The twist: your word's <strong>last letter</strong> becomes the <strong>first letter</strong> of the next word.</li>
+            <li>Used tiles wash away, columns fall, and fresh letters rain in.</li>
+            <li>Reach <strong>260 points</strong> within 10 words to win.</li>
+          </ol>
+          <p class="keys">Keyboard: type letters, Enter plays, Backspace deletes, Esc clears.</p>
+        </section>
+
+        <section class="panel score-panel">
+          <div class="score-row">
+            <span>Score</span>
+            <strong><span id="score">0</span> / 260</strong>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+          <div class="score-row small">
+            <span>Words left</span>
+            <strong id="words-left">10</strong>
+          </div>
+          <div class="score-row small">
+            <span>Chain streak</span>
+            <strong id="streak">0</strong>
+          </div>
+          <p id="last-points" class="last-points">Longer words and rare letters score more.</p>
+        </section>
+
+        <section class="panel history-panel">
+          <h2>Word chain</h2>
+          <ol id="history" class="history"></ol>
+          <p id="history-empty" class="history-empty">No words yet. Your chain will grow here.</p>
+        </section>
+      </aside>
+    </section>
+
+    <div id="end-overlay" class="end-overlay" hidden>
+      <div class="end-card" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <p class="end-kicker">Round over</p>
+        <h2 id="end-title">You win</h2>
+        <p id="end-summary"></p>
+        <p id="end-chain" class="end-chain"></p>
+        <button id="play-again-button" type="button">Play again</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="words.js"></script>
+  <script src="board.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
